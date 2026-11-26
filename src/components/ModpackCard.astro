@@ -7,6 +7,10 @@ const { modpack: m } = Astro.props as { modpack: Modpack };
 const detail = `/modpacks/${m.id}/`;
 const categories = m.categories?.slice(0, 2) ?? [];
 const cover = imageFor(m.image);
+const hasAS = Boolean(
+  m.features?.some((f) => /A&S|Actions & Stuff/i.test(f)) ||
+  /A&S|Actions & Stuff/i.test(m.description || "")
+);
 const symbol = (c: string) =>
   String.fromCodePoint(
     c === "FPS BOOST"
@@ -66,6 +70,11 @@ const symbol = (c: string) =>
     <a class="title" href={detail}>
       {m.name}
     </a>
+    {hasAS && (
+      <a class="as-mod-link" href="/mods/#actions-and-stuff-java-ports">
+        Mod A&S terpisah &rarr;
+      </a>
+    )}
     <p class="meta">
       {m.loader ?? m.type}
       {m.loaderVersion ? ` / ${m.loaderVersion}` : ""}
@@ -167,6 +176,18 @@ const symbol = (c: string) =>
     color: var(--muted);
     margin: 5px 0 10px;
     overflow-wrap: anywhere;
+  }
+  .as-mod-link {
+    font-size: 11px;
+    color: var(--brand);
+    font-weight: 600;
+    margin-top: 3px;
+    min-height: 44px;
+    display: inline-flex;
+    align-items: center;
+  }
+  .as-mod-link:hover {
+    text-decoration: underline;
   }
   .actions {
     margin-top: auto;

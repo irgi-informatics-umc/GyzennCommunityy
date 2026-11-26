@@ -1,11 +1,13 @@
 ---
 import { Image } from "astro:assets";
 import heroImage from "../assets/img/preview.png";
+import quansonImage from "../assets/img/quanson.webp";
 import BaseLayout from "../layouts/BaseLayout.astro";
 import ModpackCard from "../components/ModpackCard.astro";
 import { modpacks, slug } from "../data/modpacks";
 import { zalith } from "../data/zalith";
 import { site } from "../data/site";
+import { totalModFilesCount, patchNotes } from "../data/mods";
 const active = modpacks.filter((m) => m.type === "modpack" && !m.isArchived);
 const latest = [...active]
   .sort(
@@ -15,6 +17,7 @@ const latest = [...active]
   .slice(0, 6);
 const count = active.length;
 const categoryNames = ["FPS BOOST", "SURVIVAL", "CPVP", "SERVER", "VISUAL"];
+const recentPatches = patchNotes.slice(0, 2);
 ---
 
 <BaseLayout title="Gyzenn Community &mdash; Modpack Minecraft Indonesia" floating>
@@ -49,6 +52,10 @@ const categoryNames = ["FPS BOOST", "SURVIVAL", "CPVP", "SERVER", "VISUAL"];
           <span>Modpack</span>
         </div>
         <div>
+          <b>{totalModFilesCount}</b>
+          <span>Mod Tersedia</span>
+        </div>
+        <div>
           <b>{site.stats.tiktokFollowers.toLocaleString("id-ID")}</b>
           <span>Pengikut TikTok</span>
         </div>
@@ -66,10 +73,59 @@ const categoryNames = ["FPS BOOST", "SURVIVAL", "CPVP", "SERVER", "VISUAL"];
         <a href="/modpacks/">Lihat semua &rarr;</a>
       </div>
       <div class="latest">
+        <div class="slide banner-slide card">
+          <div class="banner-img-wrap">
+            <Image
+              class="banner-cover"
+              src={quansonImage}
+              alt="Update Quasont Jacaranda Compat"
+              widths={[320, 640]}
+              sizes="(min-width: 640px) 33vw, 78vw"
+              format="webp"
+            />
+            <span class="badge">Update</span>
+          </div>
+          <div class="banner-body">
+            <span class="tag">PATCH</span>
+            <h3 class="banner-title">Update Quasont!</h3>
+            <p class="banner-desc">Jacaranda Compat untuk 26.3 &amp; 26.2</p>
+            <a class="btn primary download banner-btn" href="/mods/#quasont-jacaranda-compat">
+              Lihat Patch &rarr;
+            </a>
+          </div>
+        </div>
         {latest.map((m) => (
           <div class="slide">
             <ModpackCard modpack={m} />
           </div>
+        ))}
+      </div>
+    </section>
+    <section class="section">
+      <div class="section-head">
+        <h2 class="section-title">Mod &amp; Patch Terbaru</h2>
+        <a href="/mods/">Buka halaman mods &rarr;</a>
+      </div>
+      <div class="patch-strip">
+        {recentPatches.map((p) => (
+          <article class="patch-card card">
+            <div class="patch-header">
+              <span class="patch-badge">PATCH</span>
+              <div class="patch-chips">
+                {p.appliesTo.map((ver) => (
+                  <span class="ver-chip">{ver}</span>
+                ))}
+              </div>
+            </div>
+            <h3 class="patch-card-title">{p.title}</h3>
+            {p.subtitle && <p class="patch-card-sub">{p.subtitle}</p>}
+            <p class="patch-card-preview">
+              {p.sections[0]?.title}: {p.sections[0]?.text.slice(0, 110)}...
+            </p>
+            <a class="btn primary patch-card-btn" href={`/mods/#${p.id}`}>
+              Lihat patch notes
+            </a>
+          </article>
         ))}
       </div>
     </section>
@@ -189,7 +245,7 @@ const categoryNames = ["FPS BOOST", "SURVIVAL", "CPVP", "SERVER", "VISUAL"];
   }
   .stats {
     display: grid;
-    grid-template-columns: repeat(3, 1fr);
+    grid-template-columns: repeat(2, 1fr);
     gap: 8px;
     margin-top: 24px;
   }
@@ -205,9 +261,102 @@ const categoryNames = ["FPS BOOST", "SURVIVAL", "CPVP", "SERVER", "VISUAL"];
   }
   .stats b {
     font-size: 16px;
+    font-variant-numeric: tabular-nums;
   }
   .stats span {
     font-size: 10px;
+  }
+  .banner-slide {
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+  }
+  .banner-img-wrap {
+    position: relative;
+    aspect-ratio: 16/10;
+    overflow: hidden;
+    background: #2b0f14;
+  }
+  .banner-cover {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+  .banner-body {
+    padding: 10px;
+    display: flex;
+    flex-direction: column;
+    flex: 1;
+  }
+  .banner-title {
+    font-size: 15px;
+    margin: 6px 0 2px;
+  }
+  .banner-desc {
+    font-size: 12px;
+    color: var(--muted);
+    margin: 0 0 10px;
+    flex: 1;
+  }
+  .banner-btn {
+    width: 100%;
+  }
+  .patch-strip {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 12px;
+  }
+  .patch-card {
+    padding: 16px;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+  }
+  .patch-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+  }
+  .patch-badge {
+    background: #efeaff;
+    color: #3f2b9e;
+    font-size: 10px;
+    font-weight: 700;
+    padding: 3px 8px;
+    border-radius: 99px;
+  }
+  .patch-chips {
+    display: flex;
+    gap: 4px;
+  }
+  .ver-chip {
+    background: var(--tag-bg);
+    color: var(--tag-ink);
+    font-size: 10px;
+    font-weight: 700;
+    padding: 2px 6px;
+    border-radius: 4px;
+  }
+  .patch-card-title {
+    font-size: 15px;
+    margin: 0;
+  }
+  .patch-card-sub {
+    font-size: 12px;
+    color: var(--muted);
+    margin: 0;
+  }
+  .patch-card-preview {
+    font-size: 13px;
+    color: var(--ink);
+    margin: 0 0 8px;
+    line-height: 1.4;
+  }
+  .patch-card-btn {
+    margin-top: auto;
+    font-size: 13px;
+    min-height: 44px;
   }
   .section-head {
     display: flex;
@@ -293,7 +442,11 @@ const categoryNames = ["FPS BOOST", "SURVIVAL", "CPVP", "SERVER", "VISUAL"];
       padding-bottom: 28px;
     }
     .stats {
-      max-width: 520px;
+      max-width: 600px;
+      grid-template-columns: repeat(4, 1fr);
+    }
+    .patch-strip {
+      grid-template-columns: repeat(2, 1fr);
     }
     .latest {
       display: grid;

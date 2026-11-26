@@ -1,0 +1,252 @@
+{
+  "groups": [
+    {
+      "id": "duo-bundle-soundify-vcraft",
+      "title": "Duo Bundle Soundify and VCraft Cracked",
+      "subtitle": "Soundify + VCraft, satu paket untuk 26.3, 26.2, dan 1.21.11",
+      "image": "/assets/img/duoo.webp",
+      "imageAlt": "Duo Bundle Soundify and VCraft",
+      "description": "Soundify + VCraft, satu paket untuk 26.3, 26.2, dan 1.21.11.",
+      "badges": [
+        "BUNDLE",
+        "26.3",
+        "26.2",
+        "1.21.11"
+      ],
+      "isNew": true,
+      "credit": "Dibuat oleh Gyzenn",
+      "disclaimer": false,
+      "releases": [
+        {
+          "minecraft": "26.3",
+          "items": [
+            {
+              "name": "Soundify",
+              "file": "jar",
+              "url": "https://www.mediafire.com/file/ew4fs2udeof2jt0/soundify-1.4.1+26.3.jar/file",
+              "note": ""
+            },
+            {
+              "name": "VCraft",
+              "file": "jar",
+              "url": "https://www.mediafire.com/file/ikzvc0mifhgjfki/VCraftReborn-2.0.6+26.3.jar/file",
+              "note": ""
+            }
+          ]
+        },
+        {
+          "minecraft": "26.2",
+          "items": [
+            {
+              "name": "Soundify",
+              "file": "zip",
+              "url": "https://www.mediafire.com/file/mu3tdsyjb3xzelo/soundify-1.4.1+26.2+(ekstrak+dulu).zip/file",
+              "note": "Ekstrak dulu sebelum dipakai"
+            },
+            {
+              "name": "VCraft",
+              "file": "jar",
+              "url": "https://www.mediafire.com/file/jih8trtld9tklkb/VCraftReborn-2.0.7+26.2.jar/file",
+              "note": ""
+            }
+          ]
+        },
+        {
+          "minecraft": "1.21.11",
+          "items": [
+            {
+              "name": "Soundify",
+              "file": "jar",
+              "url": "https://www.mediafire.com/file/n32s0ie56rrctye/soundify-Bug-Fixed.jar/file",
+              "note": ""
+            },
+            {
+              "name": "VCraft",
+              "file": "zip",
+              "url": "https://www.mediafire.com/file/k7rb8yxqq6vvq0n/Vcraft-Hotfix+(Ekstrak+dulu).zip/file",
+              "note": "Ekstrak dulu sebelum dipakai"
+            }
+          ]
+        }
+      ],
+      "patchIds": []
+    },
+    {
+      "id": "actions-and-stuff-java-ports",
+      "title": "Action & Stuff Port (Java)",
+      "subtitle": "Kumpulan mod Action & Stuff hasil port Java, tinggal download",
+      "image": "/assets/img/Action-And-Stuff-HD.webp",
+      "imageAlt": "Action & Stuff Port (Java) Mod Cover",
+      "description": "Kumpulan mod Action & Stuff hasil port Java, tinggal download untuk pengalaman visual dan animasi terbaik.",
+      "badges": [
+        "MOD",
+        "26.3",
+        "26.2",
+        "26.1.2"
+      ],
+      "isNew": true,
+      "disclaimer": true,
+      "releases": [
+        {
+          "minecraft": "26.3",
+          "items": [
+            {
+              "name": "QUASONT! 1.13 (26.3 Jacaranda)",
+              "file": "jar",
+              "url": "https://www.mediafire.com/file/rbbnadffjkzydpd/QUASONT!+1.13+(26.3+Jacaranda).jar/file",
+              "badge": "JACARANDA",
+              "thumb": "/assets/img/quanson.webp",
+              "patchId": "quasont-jacaranda-compat",
+              "note": ""
+            },
+            {
+              "name": "Action & Beyond",
+              "file": "jar",
+              "url": "https://www.mediafire.com/file/i7y8c0q2teg0uvz/ActionsAndStuff-1_13-port3.jar/file",
+              "note": ""
+            },
+            {
+              "name": "QUASONT",
+              "file": "jar",
+              "url": "https://www.mediafire.com/file/vqipkrtu8lfh0b8/QUASONT!+1.13.1+(Optimized).jar/file",
+              "note": ""
+            },
+            {
+              "name": "A&S By Minecraft_724",
+              "file": "jar",
+              "url": "https://www.mediafire.com/file/ybbwuerudwt396t/Actions+Stuff+1.12+Minecraft_724.jar/file",
+              "note": ""
+            },
+            {
+              "name": "QUASONT UPDATE",
+              "file": "jar",
+              "url": "https://www.mediafire.com/file/raon8creu1o3ptu/QUASONT%21_1.13_%2826.3%29.jar/file",
+              "note": ""
+            }
+          ]
+        },
+        {
+          "minecraft": "26.2",
+          "items": [
+            {
+              "name": "QUASONT! 1.13 (26.2 Jacaranda)",
+              "file": "jar",
+              "url": "https://www.mediafire.com/file/05h39lahuovvdjn/QUASONT!+1.13+(26.2+Jacaranda).jar/file",
+              "badge": "JACARANDA",
+              "thumb": "/assets/img/quanson.webp",
+              "patchId": "quasont-jacaranda-compat",
+              "note": ""
+            },
+            {
+              "name": "A&S Port",
+              "file": "jar",
+              "url": "https://www.mediafire.com/file/p8uosqpyk0gnisp/Action_And_Stuff_Port_Gyzenn.jar/file",
+              "note": ""
+            },
+            {
+              "name": "QUASONT UPDATE",
+              "file": "jar",
+              "url": "https://www.mediafire.com/file/2w9f43o7lsixi3s/QUASONT%21_1.13_%2826_2%29.jar/file",
+              "note": ""
+            }
+          ]
+        },
+        {
+          "minecraft": "26.1.2",
+          "items": [
+            {
+              "name": "A&S Indonesian",
+              "file": "jar",
+              "url": "https://www.mediafire.com/file/5eeo8dgfy3kwtsz/A&S+Edit+Indonesian+By+Gyzenn+Compability+with+VillagerNews.jar/file",
+              "note": ""
+            }
+          ]
+        }
+      ],
+      "patchIds": [
+        "quasont-patch-26-3-26-2",
+        "quasont-jacaranda-compat"
+      ]
+    }
+  ],
+  "patches": [
+    {
+      "id": "quasont-patch-26-3-26-2",
+      "title": "PATCH UPDATE QUASONT!",
+      "subtitle": "",
+      "image": "/assets/img/Action-And-Stuff-HD.webp",
+      "appliesTo": [
+        "26.3",
+        "26.2"
+      ],
+      "sections": [
+        {
+          "title": "3D Weapons & Tools Source Selector (Visuals)",
+          "text": "Switch between Actions & Beyond (Built-In 3D + icons) and your active Resource Pack; Quasont! GUI items stay top priority unless disabled or set to Default."
+        },
+        {
+          "title": "Main Menu Animation & Optimization",
+          "text": "Added ON/OFF toggle for Main Menu animations (moved to Menu UI) + Mobile / Zalith Launcher menu optimization."
+        },
+        {
+          "title": "Bucket of Mob",
+          "text": "Renamed Bucket of Axolotl to Bucket of Mob — choose between Axolotl and Sulfur Cube with full animations."
+        },
+        {
+          "title": "Ronin Kasa & Scaramouche Updates",
+          "text": "Added variant dropdowns for both hats + full animated Ronin Kasa for sirV's Doll & Bucket (matching player model, fixed placement, textures & flickering)."
+        },
+        {
+          "title": "Quasont! Menu & Live Preview",
+          "text": "Added centered section dividers in the Quasont! menu and fixed Item Outline live preview to show real-time armor glint & outlines."
+        },
+        {
+          "title": "Crossbow & Totem Doll Fixes",
+          "text": "Crossbow now rests on the right like Bow when idle/charged, centers only when reloading, and no longer hides the offhand Totem Doll. Also fixed Totem Doll bow pop-in."
+        },
+        {
+          "title": "3D Skin Layers Support",
+          "text": "First-person sleeves auto-render in 3D when 3D Skin Layers is installed."
+        },
+        {
+          "title": "Hat Glint, Outline & Cleanup",
+          "text": "Fixed Ronin Kasa & Scaramouche enchantment glint/outline, inner head clipping/flickering, alpha artifacts, and tightened rope/ornament outlines."
+        },
+        {
+          "title": "Hand Glow, Iris & Spatial GUI Fixes",
+          "text": "Fixed Hand Glow vanishing with torches/GUI, emissives behind clouds/water, tool outline bleeding through hands, and dark character/missing outlines in Escape/Inventory under Iris."
+        },
+        {
+          "title": "Performance, Memory & Security",
+          "text": "Deep CPU/GPU & FPS optimizations."
+        }
+      ],
+      "footer": ""
+    },
+    {
+      "id": "quasont-jacaranda-compat",
+      "title": "PATCH UPDATE QUASONT! JACARANDA COMPAT",
+      "subtitle": "@Community — Now available for Minecraft 26.3 & 26.2!",
+      "image": "/assets/img/quanson.webp",
+      "appliesTo": [
+        "26.3",
+        "26.2"
+      ],
+      "sections": [
+        {
+          "title": "Essential Mod Sidebar & Main Menu",
+          "text": "Added an integrated Essential Mod sidebar (Host, Social, Wardrobe, Pictures, Settings, Account) directly inside the Quasont! Main Menu when Essential is installed, with responsive layout & compact icon mode."
+        },
+        {
+          "title": "Jacaranda Compat",
+          "text": "Added full Jacaranda compatibility (3D tools, rare items, totems & custom hats)."
+        },
+        {
+          "title": "First-Person Map Fix",
+          "text": "Fixed held Map distance, positioning, and first-person hand rendering glitches."
+        }
+      ],
+      "footer": "As always, Bugs are expected. dm if u find one."
+    }
+  ]
+}

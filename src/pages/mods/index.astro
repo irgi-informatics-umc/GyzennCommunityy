@@ -1,0 +1,1002 @@
+---
+import { Image } from "astro:assets";
+import BaseLayout from "../../layouts/BaseLayout.astro";
+import { modGroups, patchNotes, allModVersions, totalModFilesCount } from "../../data/mods";
+import { imageFor } from "../../data/images";
+import type { ModGroup, PatchNote, ModRelease, ModReleaseItem, PatchSection } from "../../data/types";
+---
+
+<BaseLayout
+  title="Mods Minecraft &mdash; Gyzenn Community"
+  description="Unduh mod Minecraft tunggal (.jar) dan baca patch notes terbaru di Gyzenn Community."
+>
+  <div class="container page">
+    <div class="page-head">
+      <h1>Mods</h1>
+      <p class="subtitle">
+        Unduhan mod Minecraft Java tunggal dan catatan pembaruan.
+      </p>
+      <div class="meta-stats">
+        <span class="stat-badge"><b>{totalModFilesCount}</b> berkas mod</span>
+        <span class="stat-badge"><b>{allModVersions.length}</b> versi Minecraft ({allModVersions.join(", ")})</span>
+      </div>
+
+      <details class="guide card">
+        <summary>
+          <span class="guide-title">
+            <svg class="info-icon" viewBox="0 0 24 24" width="18" height="18" aria-hidden="true">
+              <path fill="currentColor" d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm1 15h-2v-6h2v6zm0-8h-2V7h2v2z"/>
+            </svg>
+            Petunjuk Cara Pakai
+          </span>
+          <span class="chevron" aria-hidden="true">&rsaquo;</span>
+        </summary>
+        <div class="guide-content">
+          <ul>
+            <li><code>.jar</code>: taruh di folder <code>mods</code> (Fabric).</li>
+            <li>Berkas bertanda "ekstrak dulu": ekstrak sebelum dipakai.</li>
+            <li><code>.mrpack</code>: impor lewat launcher yang mendukung format ini.</li>
+          </ul>
+        </div>
+      </details>
+    </div>
+
+    <!-- Sticky Filter & Search Bar -->
+    <div class="sticky-bar" id="sticky-bar">
+      <div class="filter-controls">
+        <label class="search-label" for="mod-search">
+          <span class="sr-only">Cari mod atau patch</span>
+          <input
+            id="mod-search"
+            type="search"
+            placeholder="Cari mod atau patch..."
+            aria-label="Cari mod atau patch"
+          />
+        </label>
+        <div class="version-chips" role="toolbar" aria-label="Filter versi Minecraft">
+          <button class="chip active" data-ver="" aria-pressed="true">
+            Semua
+          </button>
+          {allModVersions.map((v: string) => (
+            <button class="chip" data-ver={v} aria-pressed="false">
+              {v}
+            </button>
+          ))}
+        </div>
+      </div>
+    </div>
+
+    <!-- Mod Groups Section -->
+    <section class="section" aria-labelledby="heading-mod-list">
+      <h2 id="heading-mod-list" class="section-title">Daftar Mod</h2>
+      <div class="groups-list">
+        {modGroups.map((g: ModGroup) => {
+          const cover = imageFor(g.image);
+          return (
+            <article class="mod-group card" id={g.id} data-group-id={g.id}>
+              <div class="group-banner">
+                {cover ? (
+                  <Image
+                    class="group-img"
+                    src={cover}
+                    alt={g.imageAlt ?? g.title}
+                    widths={[360, 640, 1024]}
+                    sizes="(min-width: 1024px) 800px, 100vw"
+                    format="webp"
+                  />
+                ) : (
+                  <div class="group-img-placeholder">
+                    <b>{g.title}</b>
+                  </div>
+                )}
+                {g.isNew && <span class="badge new-badge">BARU</span>}
+              </div>
+
+              <div class="group-body">
+                <div class="group-header">
+                  <div class="badges">
+                    {g.badges?.map((b: string) => (
+                      <span class="tag">{b}</span>
+                    ))}
+                  </div>
+                  <h3 class="group-title">{g.title}</h3>
+                  {g.subtitle && <p class="group-subtitle">{g.subtitle}</p>}
+                  {g.credit && <p class="group-credit">{g.credit}</p>}
+                  <p class="group-desc">{g.description}</p>
+                </div>
+
+                <!-- Version Tabs for Releases -->
+                <div class="release-tabs-container">
+                  <div class="release-tabs" role="tablist" aria-label={`Pilih versi untuk ${g.title}`}>
+                    {g.releases.map((rel: ModRelease, idx: number) => (
+                      <button
+                        role="tab"
+                        class:list={["tab-btn", idx === 0 && "active"]}
+                        aria-selected={idx === 0 ? "true" : "false"}
+                        data-tab-ver={rel.minecraft}
+                        id={`tab-${g.id}-${rel.minecraft}`}
+                        aria-controls={`panel-${g.id}-${rel.minecraft}`}
+                      >
+                        MC {rel.minecraft}
+                      </button>
+                    ))}
+                  </div>
+
+                  {g.releases.map((rel: ModRelease, idx: number) => (
+                    <div
+                      class:list={["release-panel", idx !== 0 && "is-hidden"]}
+                      data-panel-ver={rel.minecraft}
+                      id={`panel-${g.id}-${rel.minecraft}`}
+                      role="tabpanel"
+                      aria-labelledby={`tab-${g.id}-${rel.minecraft}`}
+                    >
+                      <ul class="items-list">
+                        {rel.items.map((item: ModReleaseItem) => {
+                          const ext = item.file || (item.url.endsWith(".zip") ? "zip" : "jar");
+                          const itemThumb = item.thumb ? imageFor(item.thumb) : undefined;
+                          return (
+                            <li class="release-item card" data-item-name={item.name.toLowerCase()}>
+                              <div class="item-info">
+                                {itemThumb && (
+                                  <Image
+                                    class="item-thumb"
+                                    src={itemThumb}
+                                    alt={item.name}
+                                    widths={[96]}
+                                    format="webp"
+                                  />
+                                )}
+                                <div class="item-text-group">
+                                  <div class="item-heading-line">
+                                    <span class:list={["file-badge", ext.toLowerCase()]}>
+                                      {ext.toUpperCase()}
+                                    </span>
+                                    {item.badge && (
+                                      <span class="badge jacaranda-badge">{item.badge}</span>
+                                    )}
+                                    <span class="item-name">{item.name}</span>
+                                    {item.note && <span class="item-note">({item.note})</span>}
+                                  </div>
+                                  {item.patchId && (
+                                    <a class="item-patch-link" href={`/mods/#${item.patchId}`}>
+                                      Lihat patch notes &rarr;
+                                    </a>
+                                  )}
+                                </div>
+                              </div>
+                              <div class="item-actions">
+                                <button
+                                  type="button"
+                                  class="btn-copy"
+                                  data-copy-url={item.url}
+                                  title="Salin tautan unduhan"
+                                  aria-label={`Salin tautan unduhan ${item.name}`}
+                                >
+                                  <svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true">
+                                    <path fill="currentColor" d="M16 1H4c-1.1 0-2 .9-2 2v14h2V3h12V1zm3 4H8c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h11c1.1 0 2-.9 2-2V7c0-1.1-.9-2-2-2zm0 16H8V7h11v14z"/>
+                                  </svg>
+                                  <span class="copy-text">Salin</span>
+                                </button>
+                                <a
+                                  class="btn primary download-btn"
+                                  href={item.url}
+                                  target="_blank"
+                                  rel="noopener noreferrer"
+                                >
+                                  Download
+                                </a>
+                              </div>
+                            </li>
+                          );
+                        })}
+                      </ul>
+                    </div>
+                  ))}
+                </div>
+
+                {g.disclaimer && (
+                  <details class="disclaimer-details card">
+                    <summary>
+                      <svg class="alert-icon" viewBox="0 0 24 24" width="16" height="16" aria-hidden="true">
+                        <path fill="currentColor" d="M1 21h22L12 2 1 21zm12-3h-2v-2h2v2zm0-4h-2v-4h2v4z"/>
+                      </svg>
+                      Peringatan &amp; Catatan Penting
+                    </summary>
+                    <div class="disclaimer-body">
+                      <p>
+                        Mod ini merupakan hasil port tidak resmi. Dilarang mengunggah ulang file tanpa izin pemilik hak terkait. Jika ingin membagikan, gunakan tautan unduhan dari halaman ini, bukan mengunggah ulang filenya. Tidak berafiliasi dengan kreator asli maupun Mojang/Microsoft.
+                      </p>
+                    </div>
+                  </details>
+                )}
+              </div>
+            </article>
+          );
+        })}
+      </div>
+    </section>
+
+    <!-- Patch Notes Section -->
+    <section class="section" id="patch-notes-section" aria-labelledby="heading-patch-notes">
+      <h2 id="heading-patch-notes" class="section-title">Patch Notes</h2>
+      <div class="patches-list">
+        {patchNotes.map((p: PatchNote, pIdx: number) => {
+          const pCover = imageFor(p.image);
+          return (
+            <details
+              class="patch-card-full card"
+              id={p.id}
+              data-applies-to={p.appliesTo.join(",")}
+              open={pIdx === 0}
+            >
+              <summary class="patch-summary">
+                <div class="summary-left">
+                  {pCover && (
+                    <Image
+                      class="patch-thumb"
+                      src={pCover}
+                      alt={p.title}
+                      widths={[120]}
+                      format="webp"
+                    />
+                  )}
+                  <div>
+                    <div class="patch-meta-top">
+                      <span class="patch-badge">PATCH</span>
+                      <div class="patch-chips">
+                        {p.appliesTo.map((ver: string) => (
+                          <span class="ver-chip">{ver}</span>
+                        ))}
+                      </div>
+                    </div>
+                    <h3 class="patch-full-title">{p.title}</h3>
+                    {p.subtitle && <p class="patch-full-sub">{p.subtitle}</p>}
+                  </div>
+                </div>
+                <span class="chevron" aria-hidden="true">&rsaquo;</span>
+              </summary>
+
+              <div class="patch-content">
+                <div class="sections-list">
+                  {p.sections.map((s: PatchSection) => (
+                    <div class="patch-section">
+                      <h4>{s.title}</h4>
+                      <p>{s.text}</p>
+                    </div>
+                  ))}
+                </div>
+                {p.footer && (
+                  <footer class="patch-footer">
+                    <p>{p.footer}</p>
+                  </footer>
+                )}
+              </div>
+            </details>
+          );
+        })}
+      </div>
+    </section>
+
+    <div id="copy-status" class="sr-only" role="status" aria-live="polite"></div>
+  </div>
+</BaseLayout>
+
+<script>
+  // Filter versions and search
+  const searchInput = document.getElementById("mod-search") as HTMLInputElement;
+  const verChips = document.querySelectorAll<HTMLButtonElement>(".version-chips .chip");
+  const modGroups = document.querySelectorAll<HTMLElement>(".mod-group");
+  const patchCards = document.querySelectorAll<HTMLDetailsElement>(".patch-card-full");
+  const copyStatus = document.getElementById("copy-status");
+
+  let currentVersion = "";
+  let currentSearch = "";
+
+  function applyFilters() {
+    const q = currentSearch.toLowerCase().trim();
+
+    // 1. Filter Mod Groups
+    modGroups.forEach((group) => {
+      let groupHasMatch = false;
+      const title = group.querySelector(".group-title")?.textContent?.toLowerCase() || "";
+      const subtitle = group.querySelector(".group-subtitle")?.textContent?.toLowerCase() || "";
+      const desc = group.querySelector(".group-desc")?.textContent?.toLowerCase() || "";
+      const textMatches = !q || title.includes(q) || subtitle.includes(q) || desc.includes(q);
+
+      // Handle version panels inside group
+      const panels = group.querySelectorAll<HTMLElement>(".release-panel");
+      const tabBtns = group.querySelectorAll<HTMLButtonElement>(".tab-btn");
+
+      let firstVisibleVer: string | null = null;
+
+      panels.forEach((panel) => {
+        const ver = panel.dataset.panelVer || "";
+        const verMatch = !currentVersion || ver === currentVersion;
+
+        // Check items inside panel
+        const items = panel.querySelectorAll<HTMLElement>(".release-item");
+        let panelHasItemMatch = false;
+
+        items.forEach((item) => {
+          const itemName = item.dataset.itemName || "";
+          const itemMatch = !q || textMatches || itemName.includes(q);
+          item.style.display = itemMatch ? "" : "none";
+          if (itemMatch) panelHasItemMatch = true;
+        });
+
+        const panelVisible = verMatch && panelHasItemMatch;
+        if (panelVisible && !firstVisibleVer) {
+          firstVisibleVer = ver;
+        }
+      });
+
+      // Show/hide tab buttons
+      tabBtns.forEach((btn) => {
+        const btnVer = btn.dataset.tabVer || "";
+        const canShow = !currentVersion || btnVer === currentVersion;
+        btn.style.display = canShow ? "" : "none";
+      });
+
+      // Switch active tab to first visible or currentVersion
+      if (firstVisibleVer) {
+        groupHasMatch = true;
+        group.style.display = "";
+        tabBtns.forEach((btn) => {
+          const isActive = btn.dataset.tabVer === firstVisibleVer;
+          btn.classList.toggle("active", isActive);
+          btn.setAttribute("aria-selected", String(isActive));
+        });
+        panels.forEach((p) => {
+          p.classList.toggle("is-hidden", p.dataset.panelVer !== firstVisibleVer);
+        });
+      } else {
+        group.style.display = "none";
+      }
+    });
+
+    // 2. Filter Patches
+    patchCards.forEach((patch) => {
+      const appliesTo = (patch.dataset.appliesTo || "").split(",");
+      const verMatch = !currentVersion || appliesTo.includes(currentVersion);
+      const text = patch.textContent?.toLowerCase() || "";
+      const textMatch = !q || text.includes(q);
+
+      patch.style.display = verMatch && textMatch ? "" : "none";
+    });
+  }
+
+  // Version chip click
+  verChips.forEach((chip) => {
+    chip.addEventListener("click", () => {
+      verChips.forEach((c) => {
+        c.classList.remove("active");
+        c.setAttribute("aria-pressed", "false");
+      });
+      chip.classList.add("active");
+      chip.setAttribute("aria-pressed", "true");
+      currentVersion = chip.dataset.ver || "";
+      applyFilters();
+    });
+  });
+
+  // Search input
+  searchInput?.addEventListener("input", () => {
+    currentSearch = searchInput.value;
+    applyFilters();
+  });
+
+  // Release tabs switcher
+  document.querySelectorAll<HTMLButtonElement>(".tab-btn").forEach((btn) => {
+    btn.addEventListener("click", () => {
+      const parent = btn.closest(".release-tabs-container");
+      if (!parent) return;
+
+      const targetVer = btn.dataset.tabVer;
+      parent.querySelectorAll(".tab-btn").forEach((b) => {
+        const isActive = b === btn;
+        b.classList.toggle("active", isActive);
+        b.setAttribute("aria-selected", String(isActive));
+      });
+
+      parent.querySelectorAll<HTMLElement>(".release-panel").forEach((panel) => {
+        panel.classList.toggle("is-hidden", panel.dataset.panelVer !== targetVer);
+      });
+    });
+  });
+
+  // Copy link handler
+  document.querySelectorAll<HTMLButtonElement>(".btn-copy").forEach((btn) => {
+    btn.addEventListener("click", async () => {
+      const url = btn.dataset.copyUrl;
+      if (!url) return;
+      try {
+        await navigator.clipboard.writeText(url);
+      } catch {
+        const input = document.createElement("input");
+        input.value = url;
+        document.body.append(input);
+        input.select();
+        document.execCommand("copy");
+        input.remove();
+      }
+
+      const textSpan = btn.querySelector(".copy-text");
+      const originalText = textSpan ? textSpan.textContent : "Salin";
+      if (textSpan) textSpan.textContent = "Tersalin!";
+      if (copyStatus) copyStatus.textContent = "Tautan berhasil disalin ke clipboard";
+
+      setTimeout(() => {
+        if (textSpan) textSpan.textContent = originalText;
+        if (copyStatus) copyStatus.textContent = "";
+      }, 2000);
+    });
+  });
+
+  // Handle URL hash anchors with highlight
+  function handleHash() {
+    const hash = window.location.hash.slice(1);
+    if (!hash) return;
+    const target = document.getElementById(hash);
+    if (target) {
+      if (target.tagName.toLowerCase() === "details") {
+        (target as HTMLDetailsElement).open = true;
+      }
+      target.scrollIntoView({ behavior: "smooth" });
+      target.classList.add("highlight");
+      setTimeout(() => target.classList.remove("highlight"), 2500);
+    }
+  }
+
+  window.addEventListener("hashchange", handleHash);
+  if (window.location.hash) {
+    setTimeout(handleHash, 200);
+  }
+</script>
+
+<style>
+  .page-head {
+    margin-bottom: 24px;
+  }
+  .page-head h1 {
+    font: 700 clamp(28px, 6vw, 44px) var(--font-display);
+    margin-bottom: 6px;
+  }
+  .subtitle {
+    font-size: 15px;
+    color: var(--card);
+    opacity: 0.9;
+    margin-bottom: 12px;
+  }
+  .meta-stats {
+    display: flex;
+    gap: 8px;
+    flex-wrap: wrap;
+    margin-bottom: 16px;
+  }
+  .stat-badge {
+    background: var(--glass-dark);
+    color: white;
+    padding: 6px 12px;
+    border-radius: 99px;
+    font-size: 12px;
+    font-variant-numeric: tabular-nums;
+    border: 1px solid rgb(255 255 255/0.2);
+  }
+  .stat-badge b {
+    color: #ffe1a3;
+  }
+
+  /* Guide accordion */
+  .guide {
+    padding: 12px 16px;
+    border-radius: var(--r-card);
+    margin-top: 14px;
+  }
+  .guide summary {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-weight: 700;
+    cursor: pointer;
+    user-select: none;
+    list-style: none;
+    font-size: 14px;
+    min-height: 44px;
+  }
+  .guide summary::-webkit-details-marker {
+    display: none;
+  }
+  .guide-title {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    color: var(--brand);
+  }
+  .chevron {
+    font-size: 20px;
+    transition: transform 0.2s;
+  }
+  details[open] .chevron {
+    transform: rotate(90deg);
+  }
+  .guide-content {
+    margin-top: 10px;
+    padding-top: 10px;
+    border-top: 1px solid var(--line-soft);
+    font-size: 13px;
+    color: var(--ink);
+  }
+  .guide-content ul {
+    margin: 0;
+    padding-left: 20px;
+  }
+  .guide-content li {
+    margin-bottom: 4px;
+  }
+
+  /* Sticky Bar */
+  .sticky-bar {
+    position: sticky;
+    top: 74px;
+    z-index: 20;
+    padding: 10px 0;
+    background: var(--bg-deep);
+    border-bottom: 1px solid rgb(255 255 255/0.15);
+    margin-bottom: 24px;
+  }
+  .filter-controls {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+  }
+  .search-label input {
+    width: 100%;
+    min-height: 44px;
+    padding: 8px 14px;
+    border-radius: 10px;
+    border: 1px solid rgb(255 255 255/0.4);
+    background: #fff;
+    color: var(--ink);
+    font-size: 14px;
+  }
+  .version-chips {
+    display: flex;
+    gap: 6px;
+    overflow-x: auto;
+    padding-bottom: 4px;
+    scrollbar-width: none;
+  }
+  .version-chips::-webkit-scrollbar {
+    display: none;
+  }
+  .chip {
+    min-height: 44px;
+    padding: 0 16px;
+    border-radius: 99px;
+    border: 1px solid rgb(255 255 255/0.4);
+    background: transparent;
+    color: white;
+    font-size: 13px;
+    font-weight: 700;
+    cursor: pointer;
+    white-space: nowrap;
+    transition: background 0.15s, color 0.15s;
+  }
+  .chip.active,
+  .chip:hover {
+    background: #fff;
+    color: var(--brand);
+    border-color: #fff;
+  }
+
+  /* Mod Groups */
+  .groups-list {
+    display: flex;
+    flex-direction: column;
+    gap: 24px;
+  }
+  .mod-group {
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+    transition: box-shadow 0.3s;
+  }
+  .mod-group.highlight {
+    box-shadow: 0 0 0 3px #ffe1a3, 0 8px 24px rgb(0 0 0/0.4);
+  }
+  .group-banner {
+    position: relative;
+    width: 100%;
+    aspect-ratio: 16/9;
+    background: #1a080b;
+    overflow: hidden;
+  }
+  .group-img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+  .group-img-placeholder {
+    width: 100%;
+    height: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: white;
+  }
+  .new-badge {
+    position: absolute;
+    top: 10px;
+    left: 10px;
+    background: #ffe1a3;
+    color: #493000;
+    padding: 4px 8px;
+    border-radius: 6px;
+    font-size: 11px;
+    font-weight: 800;
+  }
+  .group-body {
+    padding: 16px;
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+  }
+  .badges {
+    display: flex;
+    gap: 6px;
+    flex-wrap: wrap;
+    margin-bottom: 6px;
+  }
+  .tag {
+    background: var(--tag-bg);
+    color: var(--tag-ink);
+    padding: 2px 8px;
+    border-radius: 99px;
+    font-size: 11px;
+    font-weight: 700;
+  }
+  .group-title {
+    font-size: 20px;
+    margin: 0 0 4px;
+    color: var(--ink);
+  }
+  .group-subtitle {
+    font-size: 13px;
+    color: var(--muted);
+    margin: 0 0 6px;
+    font-weight: 600;
+  }
+  .group-credit {
+    font-size: 12px;
+    color: var(--muted);
+    margin: 0 0 6px;
+    font-style: italic;
+  }
+  .group-desc {
+    font-size: 14px;
+    color: var(--ink);
+    margin: 0;
+    line-height: 1.45;
+  }
+
+  /* Release tabs */
+  .release-tabs-container {
+    background: #fff;
+    border-radius: 12px;
+    padding: 12px;
+    border: 1px solid var(--line-soft);
+  }
+  .release-tabs {
+    display: flex;
+    gap: 6px;
+    border-bottom: 1px solid var(--line-soft);
+    padding-bottom: 8px;
+    margin-bottom: 12px;
+    overflow-x: auto;
+  }
+  .tab-btn {
+    min-height: 44px;
+    padding: 0 14px;
+    border-radius: 8px;
+    border: 0;
+    background: var(--surface-soft);
+    color: var(--ink);
+    font-size: 13px;
+    font-weight: 700;
+    cursor: pointer;
+    white-space: nowrap;
+    transition: background 0.15s, color 0.15s;
+  }
+  .tab-btn.active {
+    background: var(--brand);
+    color: #fff;
+  }
+
+  /* Items list */
+  .items-list {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+  }
+  .release-panel.is-hidden {
+    display: none;
+  }
+  .release-item {
+    padding: 10px 12px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    background: #fff;
+    border: 1px solid var(--line-soft);
+  }
+  .item-info {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    min-width: 0;
+    flex: 1;
+  }
+  .item-thumb {
+    width: 48px;
+    height: 48px;
+    border-radius: 10px;
+    object-fit: cover;
+    flex-shrink: 0;
+  }
+  .item-text-group {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+    min-width: 0;
+  }
+  .item-heading-line {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    flex-wrap: wrap;
+  }
+  .jacaranda-badge {
+    background: #e0e7ff;
+    color: #3730a3;
+    font-size: 10px;
+    font-weight: 800;
+    padding: 2px 6px;
+    border-radius: 4px;
+  }
+  .item-patch-link {
+    font-size: 11px;
+    color: var(--brand);
+    font-weight: 600;
+    min-height: 44px;
+    min-width: 44px;
+    display: inline-flex;
+    align-items: center;
+    white-space: nowrap;
+  }
+  .item-patch-link:hover {
+    text-decoration: underline;
+  }
+  .file-badge {
+    font-size: 10px;
+    font-weight: 800;
+    padding: 3px 6px;
+    border-radius: 4px;
+    background: #eef6ff;
+    color: #1a56db;
+    letter-spacing: 0.05em;
+  }
+  .file-badge.zip {
+    background: #fef08a;
+    color: #854d0e;
+  }
+  .file-badge.mrpack {
+    background: #dcfce7;
+    color: #166534;
+  }
+  .item-name {
+    font-size: 14px;
+    font-weight: 700;
+    color: var(--ink);
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+  .item-note {
+    font-size: 11px;
+    color: var(--muted);
+  }
+  .item-actions {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    flex-shrink: 0;
+  }
+  .btn-copy {
+    min-height: 44px;
+    min-width: 44px;
+    padding: 0 10px;
+    border-radius: 8px;
+    border: 1px solid var(--line-soft);
+    background: var(--surface-soft);
+    color: var(--ink);
+    font-size: 12px;
+    font-weight: 600;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 4px;
+    cursor: pointer;
+    transition: background 0.15s;
+  }
+  .btn-copy:hover {
+    background: #fff;
+  }
+  .download-btn {
+    min-height: 44px;
+    padding: 0 14px;
+    font-size: 13px;
+  }
+
+  /* Disclaimer details */
+  .disclaimer-details {
+    padding: 10px 14px;
+    border-radius: 10px;
+    background: #fff0d3;
+    border: 1px solid #fde68a;
+  }
+  .disclaimer-details summary {
+    font-size: 13px;
+    font-weight: 700;
+    color: #78350f;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    min-height: 44px;
+  }
+  .disclaimer-body {
+    margin-top: 8px;
+    font-size: 12px;
+    color: #78350f;
+    line-height: 1.45;
+  }
+
+  /* Patches */
+  .patches-list {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+  }
+  .patch-card-full {
+    overflow: hidden;
+    transition: box-shadow 0.3s;
+  }
+  .patch-card-full.highlight {
+    box-shadow: 0 0 0 3px #ffe1a3, 0 8px 24px rgb(0 0 0/0.4);
+  }
+  .patch-summary {
+    padding: 14px 16px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    cursor: pointer;
+    user-select: none;
+    list-style: none;
+  }
+  .patch-summary::-webkit-details-marker {
+    display: none;
+  }
+  .summary-left {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+  }
+  .patch-thumb {
+    width: 52px;
+    height: 52px;
+    border-radius: 8px;
+    object-fit: cover;
+    flex-shrink: 0;
+  }
+  .patch-meta-top {
+    display: flex;
+    gap: 6px;
+    margin-bottom: 4px;
+  }
+  .patch-badge {
+    background: #efeaff;
+    color: #3f2b9e;
+    font-size: 10px;
+    font-weight: 700;
+    padding: 2px 6px;
+    border-radius: 4px;
+  }
+  .patch-chips {
+    display: flex;
+    gap: 4px;
+  }
+  .ver-chip {
+    background: var(--tag-bg);
+    color: var(--tag-ink);
+    font-size: 10px;
+    font-weight: 700;
+    padding: 2px 6px;
+    border-radius: 4px;
+  }
+  .patch-full-title {
+    font-size: 16px;
+    margin: 0;
+    color: var(--ink);
+  }
+  .patch-full-sub {
+    font-size: 12px;
+    color: var(--muted);
+    margin: 2px 0 0;
+  }
+  .patch-content {
+    padding: 0 16px 16px;
+    border-top: 1px solid var(--line-soft);
+    margin-top: 6px;
+  }
+  .sections-list {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    margin-top: 12px;
+  }
+  .patch-section h4 {
+    font-size: 14px;
+    margin: 0 0 4px;
+    color: var(--brand);
+  }
+  .patch-section p {
+    font-size: 13px;
+    color: var(--ink);
+    margin: 0;
+    line-height: 1.45;
+  }
+  .patch-footer {
+    margin-top: 14px;
+    padding-top: 10px;
+    border-top: 1px dashed var(--line-soft);
+    font-size: 12px;
+    font-style: italic;
+    color: var(--muted);
+  }
+
+  .sr-only {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    padding: 0;
+    margin: -1px;
+    overflow: hidden;
+    clip: rect(0, 0, 0, 0);
+    white-space: nowrap;
+    border: 0;
+  }
+
+  @media (max-width: 639px) {
+    .btn-copy .copy-text {
+      display: none;
+    }
+    .btn-copy {
+      padding: 0;
+    }
+  }
+
+  @media (min-width: 640px) {
+    .filter-controls {
+      flex-direction: row;
+      align-items: center;
+      justify-content: space-between;
+    }
+    .search-label input {
+      max-width: 280px;
+    }
+  }
+</style>

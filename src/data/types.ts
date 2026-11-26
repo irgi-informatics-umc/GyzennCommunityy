@@ -3,8 +3,10 @@ export type DownloadHost = "mediafire" | "gdrive" | "curseforge" | "youtube";
 export interface Download {
   label: string;
   url: string;
-  type?: DownloadHost;
-  host?: DownloadHost;
+  type?: DownloadHost | string;
+  host?: DownloadHost | string;
+  variant?: string;
+  note?: string;
 }
 export interface Modpack {
   id: string;
@@ -30,8 +32,14 @@ export interface Modpack {
   additionalMods?: string[];
   resourcepacks?: string[];
   note?: { type: string; text: string } | null;
+  notes?: string[];
+  warnings?: string[];
+  credit?: string;
   credits?: string[];
   tips?: string[];
+  renderer?: string;
+  ram?: string;
+  cta?: string;
   downloads: Download[];
   theme?: string;
   edition?: string | null;
@@ -80,4 +88,49 @@ export interface Zalith {
   subtitle: string;
   changelog: { title: string; text: string }[];
   apks: Apk[];
+}
+
+export interface ModReleaseItem {
+  name: string;
+  file?: string;
+  url: string;
+  note?: string;
+  badge?: string;
+  thumb?: string;
+  patchId?: string;
+}
+
+export interface ModRelease {
+  minecraft: string;
+  items: ModReleaseItem[];
+}
+
+export interface ModGroup {
+  id: string;
+  title: string;
+  subtitle?: string;
+  image?: string;
+  imageAlt?: string;
+  description: string;
+  badges?: string[];
+  isNew?: boolean;
+  credit?: string;
+  disclaimer?: boolean;
+  releases: ModRelease[];
+  patchIds?: string[];
+}
+
+export interface PatchSection {
+  title: string;
+  text: string;
+}
+
+export interface PatchNote {
+  id: string;
+  title: string;
+  subtitle?: string;
+  image?: string;
+  appliesTo: string[];
+  sections: PatchSection[];
+  footer?: string;
 }

@@ -1,5 +1,175 @@
 [
   {
+    "id": "gyzenn-survival-prefer-vulkan",
+    "type": "modpack",
+    "name": "Gyzenn Survival Prefer Vulkan",
+    "displayTitle": "GYZENN SURVIVAL PREFER VULKAN",
+    "edition": null,
+    "version": "26.3",
+    "minecraft": "26.3",
+    "loader": "Fabric",
+    "loaderVersion": "0.20.1",
+    "categories": [
+      "SURVIVAL",
+      "FPS BOOST",
+      "VISUAL"
+    ],
+    "status": "RELEASED",
+    "isNew": true,
+    "isRecommended": false,
+    "isArchived": false,
+    "badges": [
+      "NEW",
+      "VULKAN",
+      "26.3"
+    ],
+    "theme": "strip-yellow",
+    "image": "/assets/img/gijen-as-26-3.jpg",
+    "imageAlt": "Gyzenn Survival Prefer Vulkan Minecraft Modpack Cover",
+    "description": "A smoother, more optimized, and enhanced Minecraft survival experience with Gyzenn Survival Prefer Vulkan.",
+    "features": [
+      "Performance optimizations for smoother gameplay and better resource efficiency",
+      "Enhanced vanilla survival experience with carefully selected gameplay mods",
+      "Biome expansion and improved world exploration with Biomes O' Plenty",
+      "Xaero's Minimap & World Map for better navigation and exploration",
+      "Includes A&S, Soundify, and VCraft"
+    ],
+    "note": null,
+    "downloads": [
+      {
+        "label": "Download Zip (Ekstrak dulu)",
+        "url": "https://www.mediafire.com/file/7bemqd99yppp6kk/Gijen-Surpipal-With-A&S-26.3(Ekstrak+dulu).zip/file",
+        "host": "mediafire",
+        "type": "mediafire"
+      },
+      {
+        "label": "Download Zip",
+        "url": "https://www.mediafire.com/file/4l314w8xq40s399/Gijen-Surpipal-With-A&S-26.3.zip/file",
+        "host": "mediafire",
+        "type": "mediafire"
+      }
+    ],
+    "additionalMods": [],
+    "resourcepacks": [],
+    "extraMods": [],
+    "extraModsNote": null,
+    "mods": [],
+    "ticker": false
+  },
+  {
+    "id": "gyzenn-fpsboost-1-21-11",
+    "type": "modpack",
+    "name": "Gyzenn FpsBoost",
+    "displayTitle": "GYZENN FPSBOOST",
+    "edition": null,
+    "version": "1.21.11",
+    "minecraft": "1.21.11",
+    "loader": "Fabric",
+    "loaderVersion": "0.20.1",
+    "categories": [
+      "FPS BOOST"
+    ],
+    "status": "RELEASED",
+    "isNew": true,
+    "isRecommended": false,
+    "isArchived": false,
+    "badges": [
+      "NEW",
+      "1.21.11"
+    ],
+    "theme": "strip-yellow",
+    "image": null,
+    "imageAlt": "Gyzenn FpsBoost Minecraft Modpack Cover",
+    "description": "Fokus boost FPS + Soundify + VCraft.",
+    "features": [],
+    "note": {
+      "type": "warning",
+      "text": "Risiko tanggung sendiri!!!"
+    },
+    "downloads": [
+      {
+        "label": "Download Mrpack",
+        "url": "https://www.mediafire.com/file/izpho8ayqoq9kbd/Gyzenn-FpsBoost.mrpack/file",
+        "host": "mediafire",
+        "type": "mediafire"
+      },
+      {
+        "label": "Download Zip",
+        "url": "https://www.mediafire.com/file/av9dna6v4928ybb/Gyzenn-FpsBoost.zip/file",
+        "host": "mediafire",
+        "type": "mediafire"
+      }
+    ],
+    "additionalMods": [],
+    "resourcepacks": [],
+    "extraMods": [],
+    "extraModsNote": null,
+    "mods": [],
+    "ticker": false
+  },
+  {
+    "id": "gyzenn-ab-26-3",
+    "type": "modpack",
+    "name": "Gyzenn A&B 26.3",
+    "displayTitle": "GYZENN A&B 26.3",
+    "edition": "Action & Beyond Modpack",
+    "version": "26.3",
+    "minecraft": "26.3",
+    "loader": "Fabric",
+    "loaderVersion": "0.20.1",
+    "categories": [
+      "VISUAL",
+      "FPS BOOST"
+    ],
+    "status": "RELEASED",
+    "isNew": true,
+    "isRecommended": false,
+    "isArchived": false,
+    "badges": [
+      "NEW",
+      "A&B",
+      "26.3"
+    ],
+    "theme": "strip-yellow",
+    "image": "/assets/img/gyzenn-ab-26-3.jpg",
+    "imageAlt": "Gyzenn A&B 26.3 Minecraft Modpack Cover",
+    "description": "Rasakan pengalaman Minecraft yang lebih hidup dengan animasi yang lebih ekspresif, visual yang ditingkatkan, serta berbagai fitur tambahan untuk menunjang gameplay. Menghadirkan kombinasi antara Actions & Stuff, peningkatan visual, optimasi performa, dan berbagai quality of life improvements tanpa menghilangkan identitas vanilla Minecraft.",
+    "features": [
+      "Actions & Stuff Animations",
+      "Improved Block & Entity Details",
+      "Performance Optimization",
+      "Quality of Life Improvements",
+      "Iris Shader Support"
+    ],
+    "note": null,
+    "downloads": [
+      {
+        "label": "Download Mrpack",
+        "url": "https://www.mediafire.com/file/lmzg7oyfnk5unka/Gyzenn+A&B+26.3.mrpack/file",
+        "host": "mediafire",
+        "type": "mediafire"
+      },
+      {
+        "label": "Download Zip",
+        "url": "https://www.mediafire.com/file/xfx4ozzt2lheuf1/Gyzenn+A&B+26.3.zip/file",
+        "host": "mediafire",
+        "type": "mediafire"
+      },
+      {
+        "label": "Download Mods Only (Website)",
+        "url": "https://dastudios.page.gd/",
+        "host": "mediafire",
+        "type": "mediafire"
+      }
+    ],
+    "additionalMods": [],
+    "resourcepacks": [],
+    "extraMods": [],
+    "extraModsNote": null,
+    "mods": [],
+    "ticker": false
+  },
+  {
     "id": "gyzenn-optimized-v3",
     "type": "modpack",
     "name": "Gyzenn Optimized V3",
@@ -15,7 +185,7 @@
       "OPTIMIZATION"
     ],
     "status": "RELEASED",
-    "isNew": true,
+    "isNew": false,
     "isRecommended": false,
     "isArchived": false,
     "badges": [
@@ -67,7 +237,7 @@
       "CPVP"
     ],
     "status": "RELEASED",
-    "isNew": true,
+    "isNew": false,
     "isRecommended": false,
     "isArchived": false,
     "badges": [
@@ -126,7 +296,7 @@
       "AUDIO"
     ],
     "status": "RELEASED",
-    "isNew": true,
+    "isNew": false,
     "isRecommended": false,
     "isArchived": false,
     "badges": [
@@ -184,7 +354,7 @@
       "OPTIMIZATION"
     ],
     "status": "RELEASED",
-    "isNew": true,
+    "isNew": false,
     "isRecommended": false,
     "isArchived": false,
     "badges": [
@@ -251,7 +421,7 @@
       "VISUAL"
     ],
     "status": "RELEASED",
-    "isNew": true,
+    "isNew": false,
     "isRecommended": false,
     "isArchived": false,
     "badges": [
@@ -318,7 +488,7 @@
       "OPTIMIZATION"
     ],
     "status": "RELEASED",
-    "isNew": true,
+    "isNew": false,
     "isRecommended": false,
     "isArchived": false,
     "badges": [
@@ -432,7 +602,7 @@
       "SURVIVAL"
     ],
     "status": "RELEASED",
-    "isNew": true,
+    "isNew": false,
     "isRecommended": false,
     "isArchived": false,
     "badges": [
@@ -496,7 +666,7 @@
       "SURVIVAL"
     ],
     "status": "RELEASED",
-    "isNew": true,
+    "isNew": false,
     "isRecommended": false,
     "isArchived": false,
     "badges": [
@@ -563,7 +733,7 @@
       "RPG"
     ],
     "status": "RELEASED",
-    "isNew": true,
+    "isNew": false,
     "isRecommended": false,
     "isArchived": false,
     "badges": [
@@ -1055,7 +1225,7 @@
       "VISUAL"
     ],
     "status": "RELEASED",
-    "isNew": true,
+    "isNew": false,
     "isRecommended": false,
     "isArchived": false,
     "badges": [
@@ -1121,7 +1291,7 @@
       "OPTIMIZATION"
     ],
     "status": "RELEASED",
-    "isNew": true,
+    "isNew": false,
     "isRecommended": false,
     "isArchived": false,
     "badges": [
@@ -1188,7 +1358,7 @@
       "OPTIMIZATION"
     ],
     "status": "RELEASED",
-    "isNew": true,
+    "isNew": false,
     "isRecommended": true,
     "isArchived": false,
     "badges": [
@@ -1251,7 +1421,7 @@
       "FPS BOOST"
     ],
     "status": "RELEASED",
-    "isNew": true,
+    "isNew": false,
     "isRecommended": true,
     "isArchived": false,
     "badges": [
@@ -1312,7 +1482,7 @@
       "SURVIVAL"
     ],
     "status": "RELEASED",
-    "isNew": true,
+    "isNew": false,
     "isRecommended": true,
     "isArchived": false,
     "badges": [
@@ -1364,7 +1534,7 @@
       "OPTIMIZATION"
     ],
     "status": "RELEASED",
-    "isNew": true,
+    "isNew": false,
     "isRecommended": true,
     "isArchived": false,
     "badges": [
@@ -1415,7 +1585,7 @@
       "OPTIMIZATION"
     ],
     "status": "RELEASED",
-    "isNew": true,
+    "isNew": false,
     "isRecommended": true,
     "isArchived": false,
     "badges": [
@@ -2683,7 +2853,7 @@
       "VISUAL"
     ],
     "status": "IMMERSIVE AUDIO",
-    "isNew": true,
+    "isNew": false,
     "isRecommended": true,
     "isArchived": false,
     "badges": [

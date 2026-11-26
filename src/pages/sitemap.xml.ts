@@ -4,9 +4,10 @@ export const GET: APIRoute = ({ site }) => {
   const base = site ?? new URL("https://gyzenn-communityy.vercel.app");
   const paths = [
     "/",
-    "/modpacks/",
-    "/zalith/",
     "/komunitas/",
+    "/modpacks/",
+    "/mods/",
+    "/zalith/",
     "/casda-network/",
     ...modpacks.map((m) => `/modpacks/${m.id}/`),
   ];
